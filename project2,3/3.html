@@ -1,0 +1,185 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>과제3</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style> body{ font-family:Arial; padding:12px; } a{ text-decoration:none; color:#333; } #sketch-holder{ max-width:100%; }</style>
+</head>
+<body>
+  <a href="../index.html">← 과제 목록으로</a>
+  <h2>과제 3</h2>
+  <div id="sketch-holder"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.6.0/lib/p5.min.js"></script>
+  <script>
+    // 전역 변수 초기값
+    let knitColors;
+    let currentKnitColorIndex = 0;
+    let faceScale = 1.0;
+    let hairShineOn = true;
+    let glassesOn = true;
+    let mouthOpen = false;
+
+    function setup() {
+      let cnv = createCanvas(600, 400);
+      cnv.parent('sketch-holder');
+      // GIF 자동저장 사용하려면 별도 라이브러리 필요
+      // saveGif('20221340_최지웅.gif', 10);
+      knitColors = [
+        color(30, 40, 60),
+        color(80, 50, 60),
+        color(60, 80, 50),
+        color(100, 70, 40),
+        color(120, 30, 30)
+      ];
+      loop();
+    }
+
+    function draw() {
+      background(247, 234, 238);
+      const skin = color(243, 210, 186);
+      const skinShadow = color(230, 190, 170);
+      const hair = color(40, 45, 55);
+      const hairShine = color(90, 100, 115);
+      const currentKnit = knitColors[currentKnitColorIndex];
+      const rim = color(35, 40, 48);
+      const teeth = color(250);
+
+      push();
+      translate(width / 2, height / 2 + 30);
+      scale(faceScale);
+      translate(-width / 2, -(height / 2 + 30));
+
+      noStroke();
+      fill(currentKnit);
+      rect(130, 230, 340, 180, 30);
+
+      stroke(red(currentKnit) - 15, green(currentKnit) - 15, blue(currentKnit) - 15, 70);
+      strokeWeight(3);
+      for (let x = 160; x < 460; x += 28) {
+        for (let y = 245; y < 400; y += 24) {
+          line(x - 6, y, x + 6, y + 18);
+          line(x + 6, y, x - 6, y + 18);
+        }
+      }
+
+      noStroke();
+      fill(skin);
+      rect(270, 250, 60, 45, 10);
+      fill(skin);
+      stroke(210, 170, 150);
+      strokeWeight(2);
+
+      push();
+      translate(width / 2, 200);
+      ellipse(0, -10, 220, 250);
+      pop();
+
+      noStroke();
+      fill(skinShadow);
+      ellipse(260, 210, 55, 30);
+      ellipse(340, 210, 55, 30);
+
+      fill(hair);
+      arc(300, 150, 230, 190, PI, TWO_PI);
+      fill(hair);
+      arc(300, 150, 200, 90, PI + 0.12, TWO_PI - 0.12);
+
+      if (hairShineOn) {
+        noStroke();
+        fill(hairShine);
+        ellipse(270, 130, 30, 15);
+        ellipse(330, 130, 30, 15);
+      }
+
+      fill(skin);
+      stroke(210, 170, 150);
+      strokeWeight(2);
+      ellipse(195, 195, 30, 40);
+      ellipse(405, 195, 30, 40);
+
+      stroke(hair);
+      strokeWeight(7);
+      line(240, 175, 270, 172);
+      line(330, 172, 360, 175);
+
+      if (glassesOn) {
+        stroke(rim);
+        strokeWeight(5);
+        noFill();
+        rectMode(CENTER);
+        rect(255, 205, 70, 40, 12);
+        rect(345, 205, 70, 40, 12);
+        line(290, 198, 310, 198);
+        noStroke();
+        fill(240, 240, 240, 90);
+        rect(255, 205, 70, 34, 10);
+        rect(345, 205, 70, 34, 10);
+        stroke(rim);
+        strokeWeight(4);
+        line(205, 200, 185, 195);
+        line(395, 200, 415, 195);
+      }
+
+      noStroke();
+      fill(30);
+      let eyeOffset = map(mouseX, 0, width, -8, 8, true);
+      ellipse(255 + eyeOffset, 205, 16, 16);
+      ellipse(345 + eyeOffset, 205, 16, 16);
+      fill(255);
+      ellipse(249 + eyeOffset, 201, 4, 4);
+      ellipse(339 + eyeOffset, 201, 4, 4);
+
+      stroke(200, 160, 140);
+      strokeWeight(2);
+      noFill();
+      line(300, 200, 300, 220);
+      noStroke();
+
+      if (mouthOpen) {
+        fill(100, 50, 50);
+        ellipse(300, 255, 60, 40);
+        fill(teeth);
+        arc(300, 245, 50, 20, 0, PI);
+        arc(300, 265, 50, 20, PI, TWO_PI);
+      } else {
+        fill(160, 60, 70);
+        arc(300, 250, 80, 45, 0, PI, CHORD);
+        fill(teeth);
+        arc(300, 245, 72, 28, 0, PI, CHORD);
+        fill(140, 40, 55);
+        arc(300, 262, 70, 22, 0, PI, CHORD);
+      }
+
+      noFill();
+      stroke(210, 170, 150, 180);
+      strokeWeight(2);
+      arc(300, 260, 170, 120, 0.15, PI - 0.15);
+
+      noStroke();
+      fill(255, 170, 170, 70);
+      ellipse(260, 230, 26, 14);
+      ellipse(340, 230, 26, 14);
+
+      pop();
+    }
+
+    function mouseClicked() {
+      mouthOpen = !mouthOpen;
+    }
+
+    function keyPressed() {
+      if (key === 'h' || key === 'H') {
+        hairShineOn = !hairShineOn;
+      } else if (key === 'g' || key === 'G') {
+        glassesOn = !glassesOn;
+      } else if (key === 'c' || key === 'C') {
+        currentKnitColorIndex = (currentKnitColorIndex + 1) % knitColors.length;
+      } else if (key === 's' || key === 'S') {
+        faceScale = (faceScale === 1.0) ? 1.1 : 1.0;
+      }
+    }
+  </script>
+</body>
+</html>

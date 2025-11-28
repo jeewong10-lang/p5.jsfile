@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+
+  <title>과제2</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style> body{ font-family:Arial; padding:12px; } a{ text-decoration:none; color:#333; } #sketch-holder{ max-width:100%; }</style>
+</head>
+<body>
+  <a href="../index.html">← 과제 목록으로</a>
+  <h2>과제 2</h2>
+  <div id="sketch-holder"></div>
+
+
+<body>
+  <script>
+    let knitColors;
+    let currentKnitColorIndex = 0;
+    let faceScale = 1.0;
+    let hairShineOn = true;
+    let glassesOn = true;
+    let mouthOpen = false;
+
+    function setup() {
+      createCanvas(600, 400);
+      rectMode(CENTER);
+      angleMode(RADIANS);
+      noSmooth();
+
+      // saveGif('20221340_최지웅.gif', 10); // 필요하면 라이브러리 추가 후 활성화
+
+      knitColors = [
+        color(30, 40, 60),
+        color(80, 50, 60),
+        color(60, 80, 50),
+        color(100, 70, 40),
+        color(120, 30, 30)
+      ];
+    }
+
+    function draw() {
+      background(247, 234, 238); // 연한 핑크 배경
+
+      // 색/상수
+      const skin = color(243, 210, 186);
+      const skinShadow = color(230, 190, 170);
+      const hair = color(40, 45, 55);
+      const hairShine = color(90, 100, 115);
+      const currentKnit = knitColors[currentKnitColorIndex];
+      const rim = color(35, 40, 48);
+      const teeth = color(250);
+
+      push();
+      // 얼굴을 캔버스 중앙 근처로, 그리고 스케일 토글 적용
+      translate(width / 2, height / 2 + 20);
+      scale(faceScale);
+      translate(-width / 2, -(height / 2 + 20));
+
+      // 스웨터 몸통 (큰 둥근 사각)
+      noStroke();
+      fill(currentKnit);
+      rect(300, 300, 340, 180, 30);
+
+      // 스웨터 X무늬 패턴 (어두운 선)
+      stroke(red(currentKnit) - 15, green(currentKnit) - 15, blue(currentKnit) - 15, 70);
+      strokeWeight(3);
+      for (let x = 160; x < 460; x += 28) {
+        for (let y = 245; y < 370; y += 24) {
+          line(x - 6, y, x + 6, y + 18);
+          line(x + 6, y, x - 6, y + 18);
+        }
+      }
+
+      // 목패치(작은 직사각, 사진 기준)
+      noStroke();
+      fill(skin);
+      rect(270, 250, 60, 45, 10);
+
+      // 얼굴 타원(피부)
+      stroke(210, 170, 150);
+      strokeWeight(2);
+      fill(skin);
+      ellipse(300, 200, 220, 250); // 중심 (300,200)
+
+      // 얼굴 아래 그림자(목쪽 음영)
+      noStroke();
+      fill(skinShadow);
+      ellipse(260, 210, 55, 30);
+      ellipse(340, 210, 55, 30);
+
+      // 머리 윗부분 (반원 그릇머리)
+      noStroke();
+      fill(hair);
+      arc(300, 150, 230, 190, PI, TWO_PI);
+
+      // 앞쪽 머리 라인(약간 작게 덧그리기)
+      fill(hair);
+      arc(300, 150, 200, 90, PI + 0.12, TWO_PI - 0.12);
+
+      // 머리 반짝임 (옵션)
+      if (hairShineOn) {
+        noStroke();
+        fill(hairShine);
+        ellipse(270, 130, 30, 15);
+        ellipse(330, 130, 30, 15);
+      }
+
+      // 귀 (좌우)
+      noStroke();
+      fill(skin);
+      stroke(210, 170, 150);
+      strokeWeight(2);
+      ellipse(195, 195, 30, 40);
+      ellipse(405, 195, 30, 40);
+
+      // 헤어 앞머리 몇 가닥 (짧은 선)
+      stroke(hair);
+      strokeWeight(7);
+      line(240, 175, 270, 172);
+      line(330, 172, 360, 175);
+
+      // 안경 (옵션)
+      if (glassesOn) {
+        stroke(rim);
+        strokeWeight(5);
+        noFill();
+        rectMode(CENTER);
+        rect(255, 205, 70, 40, 12);
+        rect(345, 205, 70, 40, 12);
+        // 브릿지
+        line(290, 198, 310, 198);
+
+        // 안경 다리
+        strokeWeight(4);
+        line(205, 200, 185, 195);
+        line(395, 200, 415, 195);
+
+        // 렌즈 반투명 채움
+        noStroke();
+        fill(240, 240, 240, 90);
+        rect(255, 205, 70, 34, 10);
+        rect(345, 205, 70, 34, 10);
+      }
+
+      noStroke();
+      fill(30);
+      // eyeOffset을 사용하지 않고 고정 위치로 그리기
+      ellipse(255, 205, 16, 16); // 왼쪽 동공
+      ellipse(345, 205, 16, 16); // 오른쪽 동공
+      fill(255);
+      ellipse(249, 201, 4, 4);   // 왼쪽 하이라이트
+      ellipse(339, 201, 4, 4);   // 오른쪽 하이라이트
+      // 코 중앙 얇은 선
+      stroke(200, 160, 140);
+      strokeWeight(2);
+      noFill();
+      line(300, 200, 300, 220);
+
+      // 입 (열림/닫힘)
+      noStroke();
+      if (mouthOpen) {
+        fill(100, 50, 50);
+        ellipse(300, 255, 60, 40); // 입 안
+        fill(teeth);
+        arc(300, 245, 50, 20, 0, PI); // 위 치아 밝은 부분
+        arc(300, 265, 50, 20, PI, TWO_PI); // 아래 밝은 부분
+      } else {
+        fill(160, 60, 70);
+        arc(300, 250, 80, 45, 0, PI, CHORD); // 입술 전체 어두운
+        fill(teeth);
+        arc(300, 245, 72, 28, 0, PI, CHORD); // 윗니 앞쪽
+        fill(140, 40, 55);
+        arc(300, 262, 70, 22, 0, PI, CHORD); // 아래 음영
+      }
+
+      // 입 주변 볼륨(연선)
+      noFill();
+      stroke(210, 170, 150, 180);
+      strokeWeight(2);
+      arc(300, 260, 170, 120, 0.15, PI - 0.15);
+
+      // 블러셔(볼)
+      noStroke();
+      fill(255, 170, 170, 70);
+      ellipse(260, 230, 26, 14);
+      ellipse(340, 230, 26, 14);
+
+      pop();
+
+    }
+  </script>
+</body>
+</html>
